@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PriceLab
 
-## Getting Started
+A Next.js application for price analysis and experimentation.
 
-First, run the development server:
+---
+
+## 🚨 SECURITY WARNING - READ FIRST!
+
+**⚠️ NEVER commit `.env` files to GitHub!**
+
+Your `.env` file contains **SENSITIVE API KEYS** that must remain private.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# ❌ NEVER commit these files:
+.env
+.env.local
+.env.production
+
+# ✅ Safe to commit:
+.env.example
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**👉 Read [SECURITY.md](./SECURITY.md) before making your first commit!**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Quick Start
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18+
+- pnpm (`npm install -g pnpm`)
+- PostgreSQL database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Install dependencies
+pnpm install
 
-## Deploy on Vercel
+# Copy environment template
+cp .env.example .env
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Add your Whop credentials to .env
+# NEVER commit the .env file!
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Development
+
+```bash
+# Start development server
+pnpm dev
+
+# Open http://localhost:3000
+```
+
+## 📚 Documentation
+
+- [SETUP.md](./SETUP.md) - Complete setup guide
+- [WHOP_SETUP.md](./WHOP_SETUP.md) - Whop integration guide
+- [SECURITY.md](./SECURITY.md) - **READ THIS!** Security best practices
+
+## 🛠️ Available Scripts
+
+```bash
+pnpm dev          # Start dev server
+pnpm build        # Build for production
+pnpm start        # Start production server
+pnpm lint         # Run ESLint
+pnpm format       # Format code with Prettier
+
+# Database (Prisma)
+pnpm db:generate  # Generate Prisma client
+pnpm db:push      # Push schema to database
+pnpm db:migrate   # Run migrations
+pnpm db:studio    # Open database GUI
+```
+
+## 📦 Tech Stack
+
+- **Framework:** Next.js 15 with App Router
+- **Language:** TypeScript
+- **Styling:** CSS Modules
+- **Database:** PostgreSQL + Prisma
+- **Integration:** Whop SDK
+- **Code Quality:** ESLint + Prettier
+
+## 🔒 Environment Variables
+
+Required variables (see `.env.example`):
+
+- `WHOP_API_KEY` - Your Whop API key (**server-only!**)
+- `NEXT_PUBLIC_WHOP_APP_ID` - Whop app ID
+- `NEXT_PUBLIC_WHOP_AGENT_USER_ID` - Whop agent user ID
+- `NEXT_PUBLIC_WHOP_COMPANY_ID` - Whop company ID
+- `DATABASE_URL` - PostgreSQL connection string
+
+## 📄 License
+
+MIT License - see [LICENSE](./LICENSE)
